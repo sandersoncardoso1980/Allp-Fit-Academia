@@ -133,8 +133,8 @@ section{scroll-margin-top:84px}
 .hero__progress{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:3}
 .hero__progress i{width:5px;height:26px;border-radius:99px;background:rgba(255,255,255,.28);transition:background .3s}
 .hero__progress i.on{background:linear-gradient(var(--flame),var(--flame-lit))}
-.hero__caption{position:absolute;right:var(--gutter);top:calc(90px + env(safe-area-inset-top,0px));z-index:3;padding:9px 16px;border:1px solid var(--hair);border-radius:999px;background:rgba(24,7,0,.55);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.94)}
-.hero__caption[hidden]{display:none}
+.hero__caption{position:absolute;right:var(--gutter);top:calc(90px + env(safe-area-inset-top,0px));z-index:3;padding:9px 16px;border:1px solid var(--hair);border-radius:999px;background:rgba(24,7,0,.55);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.94);transition:opacity .35s var(--ease)}
+.hero__caption.is-hidden{opacity:0;pointer-events:none}
 .hero__scroll{position:absolute;left:calc(50% - 19px);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:3;display:grid;justify-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .hero__scroll svg{width:18px;height:18px;animation:bob 1.8s var(--ease) infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -154,38 +154,44 @@ section{scroll-margin-top:84px}
   .hero__diff-label{display:none}
   .hero__diff li{font-size:13.5px}
 }
-/* retrato: filme de lado a lado no topo, texto embaixo sobre o véu brasa */
+/* retrato: filme de lado a lado no topo, texto embaixo sobre o véu brasa.
+   O painel tem a altura do próprio conteúdo (headline + CTA nunca cortam,
+   mesmo em 360px e telas baixas) e o filme ocupa todo o resto da tela. */
 @media(max-width:900px),(max-aspect-ratio:4/5){
-  .hero__stage{display:grid;grid-template-rows:minmax(0,65svh) 1fr;min-height:0}
-  .hero__film{position:relative;inset:auto;order:-1}
+  .hero{height:310vh}
+  .hero__stage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+  .hero__film{position:relative;inset:auto;order:-1;min-height:0}
   .hero__film-blur{display:none}
-  .hero__poster{inset:auto;left:54%;bottom:8px;width:94%;height:auto;transform:translateX(-50%)}
-  .hero__scrim{background:linear-gradient(180deg,rgba(8,2,0,.55),transparent 24%),linear-gradient(0deg,rgba(18,4,0,.55),transparent 24%)}
+  .hero__poster{inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%;transform:none}
+  .hero__scrim{background:linear-gradient(180deg,rgba(8,2,0,.55),transparent 22%),linear-gradient(0deg,rgba(18,4,0,.45),transparent 20%)}
   .hero__panel{position:relative;inset:auto;overflow:hidden;background:linear-gradient(165deg,#381202,var(--ground-deep) 80%);pointer-events:auto}
   .hero__blur{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(52px) saturate(1.25);opacity:.38}
   .hero__panel::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 0% 0%,rgba(255,61,0,.16),transparent 60%),linear-gradient(180deg,rgba(18,4,0,.58),rgba(18,4,0,.86) 55%,rgba(10,2,0,.96))}
-  .hero__inner{justify-content:center;padding:14px var(--gutter) calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .hero__note{max-width:none;padding-top:0;border-top:0;font-size:12px}
+  .hero__inner{justify-content:center;padding:16px var(--gutter) calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero__note{max-width:none;padding-top:0;border-top:0;font-size:12.5px}
   .hero__note svg,.hero__note br{display:none}
   .hero__note strong::after{content:" · "}
-  .hero__title{font-size:clamp(1.9rem,8.4vw,2.35rem);line-height:.96;margin-top:8px}
-  .hero__sub{font-size:13.5px;margin-top:8px;line-height:1.5;max-width:520px}
-  .hero__cta{margin-top:14px}
+  .hero__title{font-size:clamp(2rem,9.2vw,2.6rem);line-height:.97;margin-top:10px}
+  .hero__sub{font-size:14.5px;margin-top:10px;line-height:1.55;max-width:520px}
+  .hero__cta{margin-top:16px}
+  .hero__cta .btn--flame{width:100%;justify-content:space-between}
   .hero__cards{display:none}
   .hero__foot{display:none}
-  .hero__caption{top:auto;right:auto;left:14px;bottom:14px;max-width:148px;white-space:normal;line-height:1.4;border-radius:18px;font-size:10.5px;padding:8px 12px}
+  .hero__caption{top:auto;right:auto;left:14px;bottom:14px;max-width:170px;white-space:normal;line-height:1.4;border-radius:18px;font-size:10.5px;padding:8px 12px}
   .hero__scroll{display:none}
-  .hero__progress{right:12px}
-  .hero__progress i{height:20px}
+  .hero__progress{right:10px;gap:7px;opacity:.85}
+  .hero__progress i{width:4px;height:18px}
 }
 @media(max-width:560px){
-  .btn--flame{min-height:52px;padding-left:24px;font-size:16px}
+  .btn--flame{min-height:56px;padding-left:26px;font-size:16px}
   .btn--ghost{display:none}
 }
 @media(max-height:720px) and (max-width:900px){
-  .hero__stage{grid-template-rows:minmax(0,58svh) 1fr}
-  .hero__title{font-size:1.9rem}
-  .hero__sub{font-size:13.5px}
+  .hero__inner{padding-top:12px;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero__title{font-size:clamp(1.8rem,8.6vw,2.1rem);margin-top:7px}
+  .hero__sub{font-size:13.5px;line-height:1.48;margin-top:8px}
+  .hero__cta{margin-top:12px}
+  .hero__cta .btn--flame{min-height:52px}
 }
 /* paisagem baixa (celular deitado): volta ao overlay compacto */
 @media(max-height:520px){
@@ -202,7 +208,7 @@ section{scroll-margin-top:84px}
   .hero__title{font-size:2.1rem;margin-top:0}
   .hero__sub{font-size:14px;margin-top:10px;max-width:420px}
   .hero__cta{margin-top:14px}
-  .hero__cta .btn--flame{min-height:50px}
+  .hero__cta .btn--flame{width:auto;min-height:50px}
   .hero__caption{top:calc(76px + env(safe-area-inset-top,0px));right:18px;left:auto;bottom:auto}
   .hero__progress{right:12px}
   .hero__progress i{height:18px}
@@ -371,6 +377,118 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
 .foot nav a:hover{color:#fff}
 .foot__legal{max-width:1280px;margin:38px auto 0;padding-top:22px;border-top:1px solid var(--hair-soft);font-size:12.5px;line-height:1.7;color:rgba(255,238,228,.5)}
 
+/* ---------- rodada mobile: 390px e 360px, seção por seção ----------
+   Coluna única confortável, imagens grandes, toques de 44px+,
+   sem overflow e sem vazios. Desktop intacto. */
+@media(max-width:640px){
+  :root{--gutter:20px}
+  section{scroll-margin-top:76px}
+  .nav{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px}
+  .nav__brand img{width:44px;height:44px}
+  .nav__sheet{inset:calc(72px + env(safe-area-inset-top,0px)) 12px auto;max-height:calc(100svh - 96px);overflow-y:auto}
+  .nav__sheet a{min-height:54px}
+  .nav__sheet .btn--flame{width:100%;justify-content:space-between;min-height:56px}
+
+  .marquee__group{padding:13px 0}
+  .marquee__group li{font-size:15px}
+  .marquee__track{animation-duration:26s}
+
+  .section{padding:56px var(--gutter)}
+  .eyebrow{font-size:11.5px}
+  h2.title{margin-top:13px;font-size:2.05rem;line-height:1.04}
+  .lead{margin-top:14px;font-size:16px;line-height:1.62}
+  .reveal.in{animation-duration:.8s}
+  .reveal.d1.in{animation-delay:.05s}.reveal.d2.in{animation-delay:.1s}.reveal.d3.in{animation-delay:.15s}
+
+  /* modalidades: imagem grande sustentando cada card */
+  .cards{gap:16px;margin-top:36px}
+  .card{border-radius:24px}
+  .card figure{aspect-ratio:5/4}
+  .card__body{padding:20px 20px 24px}
+  .card h3{margin-top:12px;font-size:22px}
+  .card p{font-size:15px}
+
+  /* grade: duas colunas, sexta cheia, itens distribuídos sem vazio */
+  .grade{margin-top:48px}
+  .grade__head{display:grid;gap:10px}
+  .grade h3{font-size:1.55rem}
+  .grade__note{font-size:13.5px}
+  .grade__grid{gap:10px;margin-top:22px}
+  .day{display:flex;flex-direction:column;padding:16px 15px;border-radius:20px}
+  .day h4{font-size:14.5px}
+  .day ul{flex:1;align-content:space-between;gap:12px;margin-top:13px}
+  .day li{font-size:14px}
+  .day time{font-size:12px}
+
+  /* estrutura: mosaico grande, sem buraco */
+  .gallery{grid-template-columns:1.12fr .88fr;grid-template-rows:min(54vw,236px) min(50vw,216px) min(50vw,216px);grid-auto-rows:auto;gap:10px;margin-top:36px}
+  .gallery figure{border-radius:20px}
+  .gallery figcaption{left:11px;bottom:11px;padding:7px 12px;font-size:10.5px}
+  .perks{gap:12px;margin-top:32px}
+  .perk{display:grid;grid-template-columns:46px 1fr;column-gap:6px;padding:20px;border-radius:22px}
+  .perk svg{width:27px;height:27px;grid-row:span 2;margin-top:2px}
+  .perk h3{margin-top:0;font-size:18.5px}
+  .perk p{margin-top:5px;font-size:14.5px}
+  .chips{gap:9px;margin-top:24px}
+  .chips li{display:inline-flex;align-items:center;min-height:44px;padding:10px 17px;font-size:13.5px}
+
+  /* planos: um por vez, preço grande, botão cheio */
+  .plans{gap:18px;margin-top:44px}
+  .plan{padding:28px 22px 24px;border-radius:26px}
+  .plan h3{font-size:23px}
+  .plan__price{margin-top:18px}
+  .plan__price .val{font-size:47px}
+  .plan ul{gap:11px;margin:20px 0 24px;font-size:15px}
+  .plan .btn{min-height:58px;font-size:16px}
+  .plans__note{margin-top:22px;padding:18px 20px;font-size:14.5px;border-radius:18px}
+
+  /* horários e localização */
+  .info-grid{gap:16px;margin-top:36px}
+  .info-card{padding:24px 20px;border-radius:24px}
+  .info-card h3{font-size:22px}
+  .hours{margin-top:16px}
+  .hours li{padding:15px 2px;font-size:15.5px}
+  .alert{margin-top:18px;padding:16px 18px;font-size:14px}
+  .address{margin-top:16px;font-size:16px}
+  .info-actions{display:grid;gap:11px;margin-top:22px}
+  .info-actions .btn{width:100%;min-height:56px;font-size:15.5px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+
+  /* faq */
+  .faq-list{gap:10px;margin-top:36px}
+  .faq-list details{border-radius:18px}
+  .faq-list summary{min-height:64px;padding:17px 20px;font-size:16.5px;line-height:1.35}
+  .faq-list .a{padding:0 20px 20px;font-size:15px}
+
+  /* formulário: foto grande em cima, campos de 56px */
+  .cta-grid{margin-top:40px;border-radius:28px}
+  .cta-photo{min-height:0;aspect-ratio:4/3.6}
+  .cta-photo img{object-position:42% 18%}
+  .cta-photo figcaption{left:20px;right:20px;bottom:20px;font-size:1.7rem}
+  .form{padding:26px 20px 30px}
+  .form h3{font-size:24px}
+  .form>p{font-size:14.5px}
+  .field{margin-top:18px}
+  .field input,.field select{min-height:56px;padding:15px 16px;border-radius:15px}
+  .field textarea{min-height:98px;padding:15px 16px;border-radius:15px}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .form .btn--flame{min-height:58px;justify-content:space-between}
+  .form__hint{font-size:12.5px}
+
+  /* footer: marca cheia, links em duas colunas com toque de 44px+ */
+  footer{padding:44px var(--gutter) calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+  .foot__brand{grid-column:1/-1}
+  .foot nav a{min-height:46px;font-size:15px}
+  .foot__legal{margin-top:30px;font-size:12px}
+}
+@media(max-width:380px){
+  :root{--gutter:18px}
+  h2.title{font-size:1.95rem}
+  .plan__price .val{font-size:44px}
+  .cta-photo figcaption{font-size:1.55rem}
+  .foot nav a{font-size:14.5px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rise,.hero__scroll svg,.marquee__track{animation:none}
@@ -470,7 +588,7 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
       <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__progress" id="heroProgress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      <p class="hero__caption" id="heroCaption" hidden></p>
+      <p class="hero__caption is-hidden" id="heroCaption" aria-hidden="true"></p>
       <p class="hero__scroll" aria-hidden="true">Role<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></p>
     </div>
   </div>
@@ -778,7 +896,7 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
           <textarea id="fMsg" name="mensagem" placeholder="Ex.: Quero conhecer a unidade e saber como funciona a matrícula."></textarea>
         </div>
         <p class="form__error" id="formError" role="alert">Conte seu nome para a equipe saber como te chamar.</p>
-        <button class="btn btn--flame" type="submit" style="width:100%;justify-content:center;padding-left:28px">
+        <button class="btn btn--flame" type="submit" style="width:100%;padding-left:28px">
           Enviar pelo WhatsApp
           <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
         </button>
@@ -866,10 +984,11 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
   var blurCtx = blurCanvas.getContext("2d");
   var featherCanvas = document.createElement("canvas");
   var featherCtx = featherCanvas.getContext("2d");
+  var portraitLayout = false;
   function drawFilm(img, alpha){
     var src = srcOf(img);
     if (!src.el || !src.el.naturalWidth) return;
-    var W = canvas.width, H = canvas.height, narrow = W / H <= 0.75;
+    var W = canvas.width, H = canvas.height, narrow = portraitLayout;
     var bw = 64, bh = Math.max(36, Math.round(64 * H / W));
     if (blurCanvas.width !== bw || blurCanvas.height !== bh){ blurCanvas.width = bw; blurCanvas.height = bh; }
     blurCtx.clearRect(0, 0, bw, bh);
@@ -883,10 +1002,16 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
     ctx.fillRect(0, 0, W, H);
     var sy, sh, w, h, x, y, feather;
     if (narrow){
-      /* retrato: quadro a 94% da largura, pés com margem acima da borda do filme */
-      sy = 0; sh = src.sh;
-      w = W * .94; h = w * src.sh / src.sw;
-      x = (W - w) * .72; y = H - H * .015 - h; feather = .06;
+      /* retrato (390/360px e telas baixas): corta só o teto vazio do quadro
+         (a cabeça fica a ~23% da altura) e ajusta pela altura da faixa do
+         filme, então a modelo entra inteira e o maior possível — cabeça e
+         pés dentro, sem texto sobre o rosto. O borrado preenche as laterais. */
+      sy = src.sh * .15; sh = src.sh * .85;
+      h = H * .995; w = h * src.sw / sh;
+      if (w > W * 1.02){ w = W * 1.02; h = w * sh / src.sw; }
+      x = W / 2 - w * .60;
+      x = Math.max(W - w - W * .04, Math.min(W * .04, x));
+      y = H - h; feather = .07;
     } else {
       sy = src.sh * .13; sh = src.sh * .87;
       h = H * .99; w = h * src.sw / sh;
@@ -916,7 +1041,7 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
       var i = Math.min(FILM_FRAMES - 1, Math.floor(fp)), f = fp - i;
       drawFilm(filmImages[i], alpha);
       if (f > 0.001 && i + 1 < FILM_FRAMES) drawFilm(filmImages[i + 1], alpha * f);
-    } else if (canvas.width / canvas.height > 0.92) {
+    } else if (!portraitLayout && canvas.width / canvas.height > 0.92) {
       drawCover(photoImages[idx], sc.dfx, sc.dfy, sc.dzoom * (1 + 0.04 * local), alpha);
     } else {
       drawCover(photoImages[idx], sc.fx, sc.fy, 1 + 0.055 * local, alpha);
@@ -947,7 +1072,8 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
     if (nearest !== lastIndex){
       lastIndex = nearest;
       captionEl.textContent = SCENES[nearest].caption;
-      captionEl.hidden = !SCENES[nearest].caption;
+      captionEl.classList.toggle("is-hidden", !SCENES[nearest].caption);
+      captionEl.setAttribute("aria-hidden", SCENES[nearest].caption ? "false" : "true");
       dots.forEach(function(d, j){ d.classList.toggle("on", j === nearest); });
       var bg = SCENES[nearest].type === "film" ? SCENES[nearest].poster : SCENES[nearest].src;
       blurEl.src = bg;
@@ -966,6 +1092,8 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
     document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 40);
   }
   function resize(){
+    portraitLayout = window.matchMedia("(max-width:900px),(max-aspect-ratio:4/5)").matches &&
+      !window.matchMedia("(max-height:520px)").matches;
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
