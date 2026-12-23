@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://allp-fit-academia.alquimia-digital.workers.dev/sitemap.xml
