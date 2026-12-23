@@ -134,6 +134,7 @@ section{scroll-margin-top:84px}
 .hero__progress i{width:5px;height:26px;border-radius:99px;background:rgba(255,255,255,.28);transition:background .3s}
 .hero__progress i.on{background:linear-gradient(var(--flame),var(--flame-lit))}
 .hero__caption{position:absolute;right:var(--gutter);top:calc(90px + env(safe-area-inset-top,0px));z-index:3;padding:9px 16px;border:1px solid var(--hair);border-radius:999px;background:rgba(24,7,0,.55);backdrop-filter:blur(12px);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.94)}
+.hero__caption[hidden]{display:none}
 .hero__scroll{position:absolute;left:calc(50% - 19px);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:3;display:grid;justify-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .hero__scroll svg{width:18px;height:18px;animation:bob 1.8s var(--ease) infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -469,7 +470,7 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
       <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__progress" id="heroProgress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      <p class="hero__caption" id="heroCaption">Agachamento no Smith</p>
+      <p class="hero__caption" id="heroCaption" hidden></p>
       <p class="hero__scroll" aria-hidden="true">Role<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg></p>
     </div>
   </div>
@@ -825,7 +826,7 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
   var FILM_SHEETS = ["assets/frames/agachamento-sprite-1.webp", "assets/frames/agachamento-sprite-2.webp"];
   var FILM_COLS = 6, FILM_CELL_W = 720, FILM_CELL_H = 1280;
   var SCENES = [
-    { type:"film", caption:"Agachamento no Smith",   weight:1.9, poster:"assets/img-02.webp" },
+    { type:"film", caption:"",   weight:1.9, poster:"assets/img-02.webp" },
     { type:"photo", src:"assets/img-12.webp",        caption:"Musculação",            weight:1, fx:.50, fy:.24, dfx:0,   dfy:.20, dzoom:1.12 },
     { type:"photo", src:"assets/img-13.webp",       caption:"Treino de força",       weight:1, fx:.55, fy:.26, dfx:0,   dfy:.28, dzoom:1.08 },
     { type:"photo", src:"assets/img-14.webp",caption:"Acompanhamento",        weight:1, fx:.58, fy:.38, dfx:0,   dfy:.14, dzoom:1.18 },
@@ -946,6 +947,7 @@ footer{padding:56px var(--gutter) calc(40px + max(env(safe-area-inset-bottom,0px
     if (nearest !== lastIndex){
       lastIndex = nearest;
       captionEl.textContent = SCENES[nearest].caption;
+      captionEl.hidden = !SCENES[nearest].caption;
       dots.forEach(function(d, j){ d.classList.toggle("on", j === nearest); });
       var bg = SCENES[nearest].type === "film" ? SCENES[nearest].poster : SCENES[nearest].src;
       blurEl.src = bg;
